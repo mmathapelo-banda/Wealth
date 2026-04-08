@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wealth is Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #E91E8C;
+    --pink-light: #F8B4D9;
+    --pink-pale: #FDE8F4;
+    --green: #1A7A4A;
+    --green-light: #A8D5B5;
+    --green-pale: #E8F5EE;
+    --black: #0A0A0A;
+    --white: #FAFAF8;
+    --gray: #6B6B6B;
+    --gray-light: #F2F0EC;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.96);
+    border-bottom: 1px solid rgba(233,30,140,0.3);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--pink); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(250,250,248,0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--pink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-bg-circle.c1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(233,30,140,0.15) 0%, transparent 70%);
+    top: -100px; right: -100px;
+  }
+  .hero-bg-circle.c2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(26,122,74,0.15) 0%, transparent 70%);
+    bottom: -80px; left: -80px;
+  }
+  .hero-content { text-align: center; max-width: 900px; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(233,30,140,0.15);
+    border: 1px solid rgba(233,30,140,0.4);
+    color: var(--pink-light);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--pink);
+  }
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(250,250,248,0.6);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-cta {
+    display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  }
+  .btn-primary {
+    background: var(--pink);
+    color: var(--white);
+    padding: 0.9rem 2.5rem;
+    border-radius: 0.3rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #c4177a; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 0.9rem 2.5rem;
+    border-radius: 0.3rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border: 1px solid rgba(250,250,248,0.3);
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--pink); color: var(--pink); transform: translateY(-1px); }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--pink);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--gray);
+    max-width: 600px;
+    line-height: 1.8;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 3rem; height: 3px;
+    background: var(--pink);
+    margin: 1.5rem 0;
+    border-radius: 2px;
+  }
+
+  /* QUOTES */
+  #quotes { background: var(--black); }
+  #quotes .section-title { color: var(--white); }
+  #quotes .section-sub { color: rgba(250,250,248,0.5); }
+  .quotes-tabs {
+    display: flex; gap: 0.5rem;
+    margin: 2.5rem 0 2rem;
+    flex-wrap: wrap;
+  }
+  .q-tab {
+    padding: 0.5rem 1.5rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid rgba(250,250,248,0.2);
+    color: rgba(250,250,248,0.5);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .q-tab.active, .q-tab:hover {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--white);
+  }
+  .quotes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .quote-card {
+    background: rgba(250,250,248,0.04);
+    border: 1px solid rgba(250,250,248,0.08);
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-card::before {
+    content: '\201C';
+    font-family: var(--serif);
+    font-size: 5rem;
+    color: var(--pink);
+    opacity: 0.2;
+    position: absolute;
+    top: -0.5rem; left: 1rem;
+    line-height: 1;
+  }
+  .quote-card:hover { border-color: rgba(233,30,140,0.4); transform: translateY(-3px); }
+  .quote-text {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: rgba(250,250,248,0.85);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    position: relative; z-index: 1;
+  }
+  .quote-source {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pink-light);
+  }
+  .quote-source span { color: rgba(250,250,248,0.35); margin-left: 0.5rem; }
+
+  /* AI QUOTES */
+  .ai-quote-box {
+    margin-top: 3rem;
+    background: rgba(233,30,140,0.08);
+    border: 1px solid rgba(233,30,140,0.25);
+    border-radius: 1rem;
+    padding: 2rem 2.5rem;
+  }
+  .ai-quote-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--pink-light);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  #ai-quote-area {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: rgba(250,250,248,0.85);
+    line-height: 1.75;
+    min-height: 3.5rem;
+  }
+  #ai-quote-source {
+    font-size: 0.8rem;
+    color: var(--pink);
+    margin-top: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .ai-quote-btn {
+    margin-top: 1.5rem;
+    background: var(--pink);
+    color: var(--white);
+    border: none;
+    padding: 0.7rem 1.8rem;
+    border-radius: 0.3rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .ai-quote-btn:hover { background: #c4177a; }
+  .ai-quote-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* BUDGET */
+  #budget { background: var(--white); }
+  .budget-tabs {
+    display: flex; gap: 0.5rem;
+    margin: 2.5rem 0;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(10,10,10,0.1);
+    padding-bottom: 0;
+  }
+  .b-tab {
+    padding: 0.7rem 1.6rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: none;
+    background: transparent;
+    color: var(--gray);
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .b-tab.active { color: var(--pink); border-bottom-color: var(--pink); }
+  .b-tab:hover:not(.active) { color: var(--black); }
+  .budget-panel { display: none; }
+  .budget-panel.active { display: block; }
+  .budget-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 2rem;
+  }
+  @media (max-width: 768px) {
+    .budget-layout { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .podcast-grid { grid-template-columns: 1fr !important; }
+    .quotes-grid { grid-template-columns: 1fr; }
+  }
+  .budget-desc {
+    font-size: 1rem;
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .budget-rule {
+    background: var(--green-pale);
+    border-left: 4px solid var(--green);
+    padding: 1.2rem 1.5rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+    font-size: 0.95rem;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .budget-inputs h4 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    margin-bottom: 1.2rem;
+    color: var(--black);
+  }
+  .input-group {
+    margin-bottom: 1rem;
+  }
+  .input-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 0.4rem;
+  }
+  .input-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid rgba(10,10,10,0.15);
+    border-radius: 0.4rem;
+    font-family: var(--sans);
+    font-size: 1rem;
+    color: var(--black);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .input-group input:focus { border-color: var(--pink); }
+  .budget-results {
+    margin-top: 1.5rem;
+    display: grid; gap: 0.75rem;
+  }
+  .result-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 1.25rem;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+  }
+  .result-row .label { font-weight: 500; color: var(--black); }
+  .result-row .amount {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .r-needs { background: var(--pink-pale); }
+  .r-needs .amount { color: var(--pink); }
+  .r-wants { background: var(--green-pale); }
+  .r-wants .amount { color: var(--green); }
+  .r-savings { background: #FFF8E1; }
+  .r-savings .amount { color: #C07000; }
+  .r-invest { background: #EDE7F6; }
+  .r-invest .amount { color: #5E35B1; }
+  .r-zero { background: var(--gray-light); }
+  .r-zero .amount { color: var(--black); }
+  .calc-btn {
+    margin-top: 1.5rem;
+    width: 100%;
+    background: var(--pink);
+    color: var(--white);
+    border: none;
+    padding: 0.9rem;
+    border-radius: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .calc-btn:hover { background: #c4177a; }
+  .donut-wrap { display: flex; justify-content: center; margin: 2rem 0 1.5rem; }
+  svg.donut text { font-family: var(--sans); }
+
+  /* PODCAST */
+  #podcast { background: var(--gray-light); }
+  .podcast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .ep-card {
+    background: var(--white);
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid rgba(10,10,10,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .ep-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(10,10,10,0.1); }
+  .ep-thumb {
+    background: var(--black);
+    height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .ep-thumb.t1 { background: linear-gradient(135deg, #1A0A14, #4A0D2C); }
+  .ep-thumb.t2 { background: linear-gradient(135deg, #0A1A0F, #0D4A27); }
+  .ep-thumb.t3 { background: linear-gradient(135deg, #14140A, #3A3A0D); }
+  .ep-thumb.t4 { background: linear-gradient(135deg, #0A0F1A, #0D274A); }
+  .ep-num {
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.08);
+    line-height: 1;
+  }
+  .ep-play-btn {
+    position: absolute;
+    width: 48px; height: 48px;
+    background: var(--pink);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .ep-play-btn:hover { transform: scale(1.1); background: #c4177a; }
+  .ep-play-btn svg { margin-left: 3px; }
+  .ep-body { padding: 1.25rem 1.5rem; }
+  .ep-tag {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 0.5rem;
+  }
+  .ep-title {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+    color: var(--black);
+  }
+  .ep-desc {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .ep-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.78rem; color: rgba(10,10,10,0.4);
+  }
+  .ep-duration {
+    background: var(--gray-light);
+    padding: 0.2rem 0.7rem;
+    border-radius: 1rem;
+    font-weight: 500;
+    color: var(--black);
+  }
+
+  /* UPLOAD */
+  .upload-area {
+    margin-top: 4rem;
+    border: 2px dashed rgba(10,10,10,0.2);
+    border-radius: 1rem;
+    padding: 3rem;
+    text-align: center;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer;
+  }
+  .upload-area:hover, .upload-area.drag { border-color: var(--pink); background: var(--pink-pale); }
+  .upload-icon {
+    width: 56px; height: 56px;
+    background: var(--pink-pale);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+  }
+  .upload-area h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--black);
+  }
+  .upload-area p { font-size: 0.9rem; color: var(--gray); margin-bottom: 1.5rem; }
+  #file-input { display: none; }
+  .upload-btn-label {
+    display: inline-block;
+    background: var(--black);
+    color: var(--white);
+    padding: 0.75rem 2rem;
+    border-radius: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .upload-btn-label:hover { background: var(--pink); }
+  #upload-status { margin-top: 1rem; font-size: 0.9rem; color: var(--green); font-weight: 500; }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--black);
+    padding: 6rem 4rem;
+    text-align: center;
+  }
+  .newsletter h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .newsletter h2 em { color: var(--pink); font-style: italic; }
+  .newsletter p { color: rgba(250,250,248,0.5); font-size: 1rem; margin-bottom: 2.5rem; }
+  .newsletter-form {
+    display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
+  }
+  .newsletter-form input[type="email"] {
+    padding: 0.85rem 1.5rem;
+    border: 1px solid rgba(250,250,248,0.2);
+    background: rgba(250,250,248,0.05);
+    color: var(--white);
+    border-radius: 0.4rem;
+    font-size: 0.95rem;
+    font-family: var(--sans);
+    width: 300px;
+    max-width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .newsletter-form input[type="email"]:focus { border-color: var(--pink); }
+  .newsletter-form input::placeholder { color: rgba(250,250,248,0.3); }
+
+  /* FOOTER */
+  footer {
+    background: #060606;
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    border-top: 1px solid rgba(250,250,248,0.06);
+  }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--pink); }
+  footer p { font-size: 0.8rem; color: rgba(250,250,248,0.3); }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Wealth <span>is</span> Health</div>
+  <ul class="nav-links">
+    <li><a href="#quotes">Wisdom</a></li>
+    <li><a href="#budget">Budget Tools</a></li>
+    <li><a href="#podcast">Podcast</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Financial Mindset Transformation</div>
+    <h1>Wealth <em>is</em><br>Health</h1>
+    <p class="hero-sub">Reprogramming your mind when it comes to money.</p>
+    <div class="hero-cta">
+      <a href="#quotes" class="btn-primary">Explore Wisdom</a>
+      <a href="#budget" class="btn-outline">Budget Tools</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section id="quotes">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label reveal">Words of Wisdom</div>
+    <h2 class="section-title reveal" style="color:var(--white);">What the wise say<br>about <em style="color:var(--pink); font-style:italic;">money</em></h2>
+    <div class="divider reveal"></div>
+    <p class="section-sub reveal">Ancient scripture, visionary thinkers, and modern wealth builders — all pointing to the same truth.</p>
+
+    <div class="quotes-tabs reveal">
+      <button class="q-tab active" onclick="filterQuotes('all')">All</button>
+      <button class="q-tab" onclick="filterQuotes('bible')">Scripture</button>
+      <button class="q-tab" onclick="filterQuotes('philosopher')">Philosophers</button>
+      <button class="q-tab" onclick="filterQuotes('business')">Business Leaders</button>
+    </div>
+
+    <div class="quotes-grid" id="quotes-grid"></div>
+
+    <div class="ai-quote-box reveal" style="margin-top:3rem;">
+      <div class="ai-quote-label">✦ AI-Powered Wisdom Generator</div>
+      <div id="ai-quote-area">Click the button below to receive fresh wisdom on wealth and abundance.</div>
+      <div id="ai-quote-source"></div>
+      <button class="ai-quote-btn" id="gen-btn" onclick="generateQuote()">Generate New Quote</button>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section id="budget">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label reveal">Financial Tools</div>
+    <h2 class="section-title reveal">Budget <em style="color:var(--pink); font-family:var(--serif); font-style:italic;">Templates</em></h2>
+    <div class="divider reveal"></div>
+    <p class="section-sub reveal">Choose a budgeting framework that fits your lifestyle. Every rand counts when it has a purpose.</p>
+
+    <div class="budget-tabs reveal">
+      <button class="b-tab active" onclick="switchBudget('5030')">50/30/20 Rule</button>
+      <button class="b-tab" onclick="switchBudget('pyf')">Pay Yourself First</button>
+      <button class="b-tab" onclick="switchBudget('zero')">Zero-Based Budget</button>
+      <button class="b-tab" onclick="switchBudget('8020')">80/20 Rule</button>
+    </div>
+
+    <!-- 50/30/20 -->
+    <div class="budget-panel active" id="bp-5030">
+      <div class="budget-layout">
+        <div>
+          <div class="budget-rule">50% Needs · 30% Wants · 20% Savings</div>
+          <p class="budget-desc">The 50/30/20 rule divides your after-tax income into three clear buckets. Half goes to your essential needs — rent, food, transport. Thirty percent is yours to enjoy guilt-free. The final twenty percent builds your future wealth.</p>
+          <div class="budget-inputs">
+            <h4>Calculate Your Budget</h4>
+            <div class="input-group">
+              <label>Monthly Take-Home Income (R)</label>
+              <input type="number" id="inc-5030" placeholder="e.g. 25000" oninput="calc5030()">
+            </div>
+            <div class="budget-results" id="res-5030"></div>
+          </div>
+        </div>
+        <div class="donut-wrap"><svg class="donut" id="d-5030" viewBox="0 0 200 220" width="240"></svg></div>
+      </div>
+    </div>
+
+    <!-- PYF -->
+    <div class="budget-panel" id="bp-pyf">
+      <div class="budget-layout">
+        <div>
+          <div class="budget-rule">Save first · Spend what remains</div>
+          <p class="budget-desc">Pay Yourself First means treating savings like a non-negotiable bill. As soon as your salary arrives, a fixed percentage goes straight into savings or investments. You live on what's left — and you'll be amazed how well you adapt.</p>
+          <div class="budget-inputs">
+            <h4>Set Your Savings Rate</h4>
+            <div class="input-group">
+              <label>Monthly Take-Home Income (R)</label>
+              <input type="number" id="inc-pyf" placeholder="e.g. 25000" oninput="calcPYF()">
+            </div>
+            <div class="input-group">
+              <label>Savings % (recommended 20–30%)</label>
+              <input type="number" id="pct-pyf" placeholder="e.g. 20" min="1" max="80" oninput="calcPYF()">
+            </div>
+            <div class="budget-results" id="res-pyf"></div>
+          </div>
+        </div>
+        <div class="donut-wrap"><svg class="donut" id="d-pyf" viewBox="0 0 200 220" width="240"></svg></div>
+      </div>
+    </div>
+
+    <!-- ZERO -->
+    <div class="budget-panel" id="bp-zero">
+      <div class="budget-layout">
+        <div>
+          <div class="budget-rule">Income − All Expenses = Zero</div>
+          <p class="budget-desc">Zero-based budgeting gives every rand a job. You assign your income to specific categories until nothing is left unallocated. This method creates total clarity and eliminates money leaks — nothing slips through the cracks.</p>
+          <div class="budget-inputs">
+            <h4>Plan Your Zero Budget</h4>
+            <div class="input-group">
+              <label>Monthly Take-Home Income (R)</label>
+              <input type="number" id="inc-zero" placeholder="e.g. 25000" oninput="calcZero()">
+            </div>
+            <div id="zero-cats"></div>
+            <div id="res-zero"></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1rem;justify-content:center;">
+          <div style="background:var(--gray-light);border-radius:1rem;padding:2rem;text-align:center;">
+            <div style="font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);margin-bottom:0.5rem;">Remaining to Assign</div>
+            <div id="zero-remaining" style="font-family:var(--serif);font-size:2.5rem;font-weight:700;color:var(--black);">R 0</div>
+          </div>
+          <div style="background:var(--green-pale);border-radius:1rem;padding:1.5rem;font-size:0.9rem;color:var(--green);line-height:1.6;">
+            <strong>Tip:</strong> When the remaining balance hits exactly R0, your zero-based budget is complete. Every rand has a purpose.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 80/20 -->
+    <div class="budget-panel" id="bp-8020">
+      <div class="budget-layout">
+        <div>
+          <div class="budget-rule">20% Savings · 80% Everything Else</div>
+          <p class="budget-desc">The 80/20 rule is the simplest wealth-building habit. Save and invest 20% of every paycheck, then spend the remaining 80% however you like. No complex categories — just one powerful habit that compounds over time.</p>
+          <div class="budget-inputs">
+            <h4>Calculate Your 80/20 Split</h4>
+            <div class="input-group">
+              <label>Monthly Take-Home Income (R)</label>
+              <input type="number" id="inc-8020" placeholder="e.g. 25000" oninput="calc8020()">
+            </div>
+            <div class="budget-results" id="res-8020"></div>
+          </div>
+        </div>
+        <div class="donut-wrap"><svg class="donut" id="d-8020" viewBox="0 0 200 220" width="240"></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PODCAST -->
+<section id="podcast">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label reveal">Listen & Learn</div>
+    <h2 class="section-title reveal">The <em style="color:var(--pink); font-family:var(--serif); font-style:italic;">Wealth is Health</em> Podcast</h2>
+    <div class="divider reveal"></div>
+    <p class="section-sub reveal">Deep conversations about money mindset, financial freedom, and building generational wealth.</p>
+
+    <div class="podcast-grid" id="podcast-grid">
+      <!-- injected by JS -->
+    </div>
+
+    <!-- Upload -->
+    <div class="upload-area reveal" id="upload-drop" ondragover="handleDrag(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+      <div class="upload-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E91E8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+      <h3>Upload a New Episode</h3>
+      <p>Drag & drop your audio file here, or browse to upload.<br>Supported formats: MP3, WAV, M4A</p>
+      <label class="upload-btn-label" for="file-input">Browse Files</label>
+      <input type="file" id="file-input" accept="audio/*" onchange="handleFileUpload(event)">
+      <div id="upload-status"></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <h2 class="reveal">Start your <em>wealth journey</em><br>today.</h2>
+  <p class="reveal">Join thousands reprogramming their relationship with money.</p>
+  <form class="newsletter-form reveal" onsubmit="subNewsletter(event)">
+    <input type="email" placeholder="your@email.com" required>
+    <button type="submit" class="btn-primary">Subscribe Free</button>
+  </form>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Wealth <span>is</span> Health</div>
+  <p>© 2025 Wealth is Health · Reprogramming minds, building futures.</p>
+</footer>
+
+<script>
+const QUOTES = [
+  { text: "For the love of money is a root of all kinds of evil.", source: "1 Timothy 6:10", category: "bible" },
+  { text: "Dishonest money dwindles away, but whoever gathers money little by little makes it grow.", source: "Proverbs 13:11", category: "bible" },
+  { text: "The rich rule over the poor, and the borrower is slave to the lender.", source: "Proverbs 22:7", category: "bible" },
+  { text: "Bring the whole tithe into the storehouse, and see if I will not throw open the floodgates of heaven.", source: "Malachi 3:10", category: "bible" },
+  { text: "Wealth gained hastily will dwindle, but whoever gathers little by little will increase it.", source: "Proverbs 13:11 (ESV)", category: "bible" },
+  { text: "He who loves money will not be satisfied with money, nor he who loves wealth with his income.", source: "Ecclesiastes 5:10", category: "bible" },
+  { text: "Annual income twenty pounds, annual expenditure nineteen six — result happiness.", source: "Charles Dickens", category: "philosopher" },
+  { text: "The real measure of your wealth is how much you'd be worth if you lost all your money.", source: "Benjamin Franklin", category: "philosopher" },
+  { text: "Wealth is the ability to fully experience life.", source: "Henry David Thoreau", category: "philosopher" },
+  { text: "It is not the man who has little, but the man who craves more, that is poor.", source: "Seneca", category: "philosopher" },
+  { text: "A penny saved is a penny earned.", source: "Benjamin Franklin", category: "philosopher" },
+  { text: "The stock market is a device for transferring money from the impatient to the patient.", source: "Warren Buffett", category: "business" },
+  { text: "Financial freedom is available to those who learn about it and work for it.", source: "Robert Kiyosaki", category: "business" },
+  { text: "It's not how much money you make, but how much money you keep.", source: "Robert Kiyosaki", category: "business" },
+  { text: "The habit of saving is itself an education; it fosters every virtue, teaches self-denial, cultivates the sense of order.", source: "T.T. Munger", category: "business" },
+  { text: "An investment in knowledge pays the best interest.", source: "Benjamin Franklin", category: "business" },
+  { text: "I will tell you how to become rich. Close the doors. Be fearful when others are greedy.", source: "Warren Buffett", category: "business" },
+  { text: "The secret to wealth is simple: find a way to do more for others than anyone else does.", source: "Tony Robbins", category: "business" },
+];
+
+let activeFilter = 'all';
+
+function filterQuotes(cat) {
+  activeFilter = cat;
+  document.querySelectorAll('.q-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderQuotes();
+}
+
+function renderQuotes() {
+  const grid = document.getElementById('quotes-grid');
+  const filtered = activeFilter === 'all' ? QUOTES : QUOTES.filter(q => q.category === activeFilter);
+  grid.innerHTML = filtered.map(q => `
+    <div class="quote-card reveal">
+      <div class="quote-text">${q.text}</div>
+      <div class="quote-source">${q.source} <span>· ${q.category}</span></div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+async function generateQuote() {
+  const btn = document.getElementById('gen-btn');
+  const area = document.getElementById('ai-quote-area');
+  const src = document.getElementById('ai-quote-source');
+  btn.disabled = true;
+  btn.textContent = 'Generating…';
+  area.textContent = '…';
+  src.textContent = '';
+  const themes = ['abundance mindset','overcoming debt','generational wealth','investing wisely','financial discipline','prosperity consciousness'];
+  const theme = themes[Math.floor(Math.random() * themes.length)];
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 200,
+        messages: [{
+          role: 'user',
+          content: `Generate ONE powerful, original quote about "${theme}" in the context of wealth, money, and financial mindset. Format your response as JSON with keys "quote" and "attribution" (invent a name like a philosopher, scripture reference, or business thinker). Respond ONLY with JSON, no backticks.`
+        }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content.map(b => b.text || '').join('');
+    const parsed = JSON.parse(text.replace(/```json|```/g,'').trim());
+    area.textContent = `"${parsed.quote}"`;
+    src.textContent = `— ${parsed.attribution}`;
+  } catch (e) {
+    area.textContent = 'Could not generate a quote at this time. Please try again.';
+  }
+  btn.disabled = false;
+  btn.textContent = 'Generate New Quote';
+}
+
+// BUDGET
+function fmt(n) { return 'R ' + Math.round(n).toLocaleString('en-ZA'); }
+
+function calc5030() {
+  const inc = parseFloat(document.getElementById('inc-5030').value) || 0;
+  const needs = inc * 0.5, wants = inc * 0.3, save = inc * 0.2;
+  document.getElementById('res-5030').innerHTML = inc ? `
+    <div class="result-row r-needs"><span class="label">🏠 Needs (50%)</span><span class="amount">${fmt(needs)}</span></div>
+    <div class="result-row r-wants"><span class="label">🎉 Wants (30%)</span><span class="amount">${fmt(wants)}</span></div>
+    <div class="result-row r-savings"><span class="label">💰 Savings (20%)</span><span class="amount">${fmt(save)}</span></div>
+  ` : '';
+  drawDonut('d-5030', [
+    { pct: 50, color: '#E91E8C', label: 'Needs 50%' },
+    { pct: 30, color: '#1A7A4A', label: 'Wants 30%' },
+    { pct: 20, color: '#C07000', label: 'Savings 20%' }
+  ]);
+}
+
+function calcPYF() {
+  const inc = parseFloat(document.getElementById('inc-pyf').value) || 0;
+  const pct = Math.min(80, parseFloat(document.getElementById('pct-pyf').value) || 20);
+  const save = inc * pct / 100, spend = inc - save;
+  document.getElementById('res-pyf').innerHTML = inc ? `
+    <div class="result-row r-invest"><span class="label">🚀 Save First (${pct}%)</span><span class="amount">${fmt(save)}</span></div>
+    <div class="result-row r-zero"><span class="label">💳 Live on Rest (${100 - pct}%)</span><span class="amount">${fmt(spend)}</span></div>
+  ` : '';
+  drawDonut('d-pyf', [
+    { pct: pct, color: '#5E35B1', label: `Save ${pct}%` },
+    { pct: 100 - pct, color: '#0A0A0A', label: `Spend ${100 - pct}%` }
+  ]);
+}
+
+const ZERO_CATS = ['🏠 Housing','🚗 Transport','🛒 Groceries','💡 Utilities','💊 Health','🎓 Education','👗 Clothing','🎉 Entertainment','💰 Savings','🌐 Subscriptions'];
+let zeroVals = {};
+
+function calcZero() {
+  const inc = parseFloat(document.getElementById('inc-zero').value) || 0;
+  if (!document.getElementById('zero-cats').innerHTML) {
+    document.getElementById('zero-cats').innerHTML = ZERO_CATS.map(c => `
+      <div class="input-group">
+        <label>${c}</label>
+        <input type="number" placeholder="0" oninput="updateZero()" data-cat="${c}">
+      </div>
+    `).join('');
+  }
+  updateZero();
+}
+
+function updateZero() {
+  const inc = parseFloat(document.getElementById('inc-zero').value) || 0;
+  const inputs = document.querySelectorAll('[data-cat]');
+  let total = 0;
+  inputs.forEach(i => total += parseFloat(i.value) || 0);
+  const rem = inc - total;
+  const el = document.getElementById('zero-remaining');
+  el.textContent = 'R ' + Math.round(rem).toLocaleString('en-ZA');
+  el.style.color = rem === 0 ? '#1A7A4A' : rem < 0 ? '#E91E8C' : '#0A0A0A';
+}
+
+function calc8020() {
+  const inc = parseFloat(document.getElementById('inc-8020').value) || 0;
+  const save = inc * 0.2, spend = inc * 0.8;
+  document.getElementById('res-8020').innerHTML = inc ? `
+    <div class="result-row r-invest"><span class="label">💎 Invest / Save (20%)</span><span class="amount">${fmt(save)}</span></div>
+    <div class="result-row r-zero"><span class="label">✨ Freedom to Spend (80%)</span><span class="amount">${fmt(spend)}</span></div>
+  ` : '';
+  drawDonut('d-8020', [
+    { pct: 20, color: '#E91E8C', label: 'Save 20%' },
+    { pct: 80, color: '#1A7A4A', label: 'Spend 80%' }
+  ]);
+}
+
+function drawDonut(id, segments) {
+  const svg = document.getElementById(id);
+  if (!svg) return;
+  const cx = 100, cy = 95, r = 70, sw = 28;
+  let cumAngle = -90;
+  let paths = '';
+  function arc(pct, color) {
+    const angle = pct / 100 * 360;
+    const start = cumAngle;
+    const end = cumAngle + angle;
+    const largeArc = angle > 180 ? 1 : 0;
+    const s = toXY(cx, cy, r, start);
+    const e = toXY(cx, cy, r, end - 0.2);
+    paths += `<path d="M ${s.x} ${s.y} A ${r} ${r} 0 ${largeArc} 1 ${e.x} ${e.y}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="butt"/>`;
+    cumAngle += angle;
+  }
+  function toXY(cx, cy, r, deg) {
+    const rad = deg * Math.PI / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
+  segments.forEach(s => arc(s.pct, s.color));
+  let legend = segments.map((s, i) => `
+    <g transform="translate(${i % 2 === 0 ? 10 : 110}, ${175 + Math.floor(i/2) * 20})">
+      <rect x="0" y="-9" width="10" height="10" rx="2" fill="${s.color}"/>
+      <text x="14" y="0" font-size="11" fill="#6B6B6B">${s.label}</text>
+    </g>
+  `).join('');
+  svg.innerHTML = paths + legend;
+}
+
+function switchBudget(id) {
+  document.querySelectorAll('.budget-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.b-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('bp-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// PODCAST DATA
+const EPISODES = [
+  { num: '01', tag: 'Mindset', title: 'The Poverty Mindset vs. The Wealth Mindset', desc: 'Understanding the mental patterns that keep people broke — and how to disrupt them.', duration: '42 min', date: 'Jan 2025', thumb: 't1' },
+  { num: '02', tag: 'Investing', title: 'Your First Investment: Starting with Nothing', desc: 'Practical steps to begin building wealth even when your bank balance says otherwise.', duration: '38 min', date: 'Feb 2025', thumb: 't2' },
+  { num: '03', tag: 'Budgeting', title: 'Budgeting Is Not a Prison — It\'s Freedom', desc: 'Reframing how we think about budgets so that they become tools of liberation.', duration: '35 min', date: 'Mar 2025', thumb: 't3' },
+  { num: '04', tag: 'Faith & Finance', title: 'What the Bible Really Says About Money', desc: 'A deep dive into scriptural principles that align with sound financial wisdom.', duration: '51 min', date: 'Apr 2025', thumb: 't1' },
+];
+
+let episodes = [...EPISODES];
+let playing = null;
+
+function renderPodcast() {
+  document.getElementById('podcast-grid').innerHTML = episodes.map((ep, i) => `
+    <div class="ep-card reveal">
+      <div class="ep-thumb ${ep.thumb}">
+        <span class="ep-num">${ep.num}</span>
+        <div class="ep-play-btn" onclick="playEp(${i})" id="play-${i}">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="white"><polygon points="5,3 13,8 5,13"/></svg>
+        </div>
+      </div>
+      <div class="ep-body">
+        <div class="ep-tag">${ep.tag}</div>
+        <div class="ep-title">${ep.title}</div>
+        <div class="ep-desc">${ep.desc}</div>
+        <div class="ep-meta">
+          <span>${ep.date}</span>
+          <span class="ep-duration">${ep.duration}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+function playEp(i) {
+  const btn = document.getElementById('play-' + i);
+  if (playing === i) {
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="white"><polygon points="5,3 13,8 5,13"/></svg>';
+    playing = null;
+  } else {
+    if (playing !== null) {
+      const prev = document.getElementById('play-' + playing);
+      if (prev) prev.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="white"><polygon points="5,3 13,8 5,13"/></svg>';
+    }
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="white"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>';
+    playing = i;
+  }
+}
+
+function handleFileUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const status = document.getElementById('upload-status');
+  status.textContent = 'Uploading "' + file.name + '"…';
+  setTimeout(() => {
+    const newEp = {
+      num: String(episodes.length + 1).padStart(2, '0'),
+      tag: 'New Episode',
+      title: file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' '),
+      desc: 'Your newly uploaded episode. Edit the title and description to match your content.',
+      duration: 'New',
+      date: new Date().toLocaleDateString('en-ZA', { month: 'short', year: 'numeric' }),
+      thumb: ['t1','t2','t3','t4'][Math.floor(Math.random()*4)]
+    };
+    episodes.unshift(newEp);
+    renderPodcast();
+    status.textContent = '✓ Episode uploaded successfully!';
+    setTimeout(() => { status.textContent = ''; }, 3000);
+  }, 1200);
+}
+
+function handleDrag(e) { e.preventDefault(); document.getElementById('upload-drop').classList.add('drag'); }
+function handleDragLeave() { document.getElementById('upload-drop').classList.remove('drag'); }
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('upload-drop').classList.remove('drag');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('audio')) {
+    document.getElementById('file-input').files = e.dataTransfer.files;
+    handleFileUpload({ target: { files: e.dataTransfer.files } });
+  }
+}
+
+function subNewsletter(e) {
+  e.preventDefault();
+  const input = e.target.querySelector('input');
+  const btn = e.target.querySelector('button');
+  btn.textContent = '✓ Subscribed!';
+  btn.style.background = '#1A7A4A';
+  input.value = '';
+  setTimeout(() => { btn.textContent = 'Subscribe Free'; btn.style.background = ''; }, 3000);
+}
+
+// SCROLL REVEAL
+function observeReveal() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => io.observe(el));
+}
+
+// INIT
+renderQuotes();
+renderPodcast();
+drawDonut('d-5030', [
+  { pct: 50, color: '#E91E8C', label: 'Needs 50%' },
+  { pct: 30, color: '#1A7A4A', label: 'Wants 30%' },
+  { pct: 20, color: '#C07000', label: 'Savings 20%' }
+]);
+drawDonut('d-pyf', [
+  { pct: 20, color: '#5E35B1', label: 'Save 20%' },
+  { pct: 80, color: '#0A0A0A', label: 'Spend 80%' }
+]);
+drawDonut('d-8020', [
+  { pct: 20, color: '#E91E8C', label: 'Save 20%' },
+  { pct: 80, color: '#1A7A4A', label: 'Spend 80%' }
+]);
+observeReveal();
+</script>
+</body>
+</html>
