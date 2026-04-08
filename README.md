@@ -1,0 +1,1 @@
+This is a website that reprograms how people view money by adding quotes and budgeting templates. There is also a podcast linked to this website that breaks down different concepts about wealth and how people engage with money and view success.
